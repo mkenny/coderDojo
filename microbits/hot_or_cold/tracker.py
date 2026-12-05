@@ -6,27 +6,32 @@ import radio
 
 GROUP = 7  # must be the SAME number as the beacon
 
-# Signal strength goes from about -40 (very close) to about -100 (very far).
-# CLOSE shows 5, FAR shows 0. Make FAR smaller (like -105) to show
-# bigger numbers from further away.
-CLOSE = -40
-FAR = -100
-
 radio.config(group=GROUP)
 radio.on()
 
-last_heard = running_time()
+last_heard = 0  # when we last heard the beacon (the clock starts at 0)
 
 while True:
     message = radio.receive_full()
 
     if message:
+        last_heard = running_time()  # heard the beacon - write down the time
         msg, strength, time = message
-        # Turn the signal strength into 0-5 "bars"
-        bars = (strength - FAR) * 5 // (CLOSE - FAR)
-        bars = max(0, min(5, bars))
+        # Signal strength is about -40 when very close and -100 when far away.
+        # Turn it into 0-5 "bars". Change the numbers to make it easier or harder.
+        if strength > -50:
+            bars = 5
+        elif strength > -60:
+            bars = 4
+        elif strength > -70:
+            bars = 3
+        elif strength > -80:
+            bars = 2
+        elif strength > -90:
+            bars = 1
+        else:
+            bars = 0
         display.show(bars)
-        last_heard = running_time()
 
     # No ping for 2 seconds? The beacon is out of range (or switched off).
     if running_time() - last_heard > 2000:
