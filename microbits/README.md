@@ -5,6 +5,7 @@ Programming the BBC micro:bit with Python. Open a file in [python.microbit.org](
 - [basics](basics/) – your first micro:bit programs.
   - `night_light.py` – the LEDs light up when it's dark. **Try it:** shine your phone light onto the LEDs to turn the night light off, then take it away to turn it back on. (The built-in light sensor needs bright light, so indoors it counts as dark.)
 - [hot_or_cold](hot_or_cold/) – hide one micro:bit and find it with another using radio signal strength (needs two micro:bits)
+- [touch_piano](touch_piano/) – touch the pins to play notes, no crocodile clips needed (needs a V2 micro:bit)
 
 ## What the micro:bit can sense
 
